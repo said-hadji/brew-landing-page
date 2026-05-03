@@ -1,0 +1,516 @@
+<!doctype html>
+<html class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cafe">
+    <meta name="author" content="Hadji Said">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#251612">
+
+    <meta property="og:title" content="Cafe">
+    <meta property="og:description" content="Welcome to my Brew Cafe.">
+    <meta property="og:image" content="https://">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="icon" href="favicon.ico" type="">
+    <link href="/CSS/output.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <title>Brew</title>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #c6c6c6;
+        }
+
+        ::-webkit-scrollbar-track {
+            background-color: #000;
+        }
+
+        .orderFormScrollBar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="fixed w-full bg-gray-50 shadow-sm z-50">
+        <div class="container mx-auto p-4 w-full flex items-center justify-between overflow-hidden">
+            <div class="flex items-center gap-2">
+                <a href="#" id="logo" class="font-bold text-2xl text-[#6B4E32]">Brew</a>
+            </div>
+            <div class="hidden md:block">
+                <a href="#menu-section" id="menu" class="p-6">Menu</a>
+                <a href="#about-section" id="about" class="p-6">About</a>
+                <a href="#testimonials-section" id="testimonials" class="p-6">Testimonials</a>
+                <a href="shop.html" class="p-6">Shop</a>
+            </div>
+            <div id="show-side-bar" class="md:hidden">
+                <button class="text-gray-600 cursor-pointer"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div id="side-bar-overlay" class="fixed top-0 left-0 w-full h-full bg-black/50 z-50 hidden"></div>
+        <div id="side-bar"
+            class="fixed top-0 left-0 w-80 h-full bg-gray-50 border-r border-gray-200 space-y-4 z-50 -translate-x-80 duration-500">
+            <div class="w-full flex justify-between p-4 py-5">
+                <h1 class="font-bold text-2xl text-[#6B4E32]">Brew</h1>
+                <button id="close-side-bar" class="cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex flex-col">
+                <a href="#menu-section" id="menu" class="text-[#343534] p-4">Menu</a>
+                <a href="#about-section" id="about" class="text-[#343534] p-4">About</a>
+                <a href="#testimonials-section" id="testimonials" class="text-[#343534] p-4">Testimonials</a>
+                <a href="shop.html" id="shop" class="text-[#343534] p-4">Shop</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full bg-[url(/IMAGES/bg.jpg)] bg-center bg-cover">
+        <div class="w-full h-screen bg-black/50">
+            <div class="container mx-auto w-full h-screen flex items-center px-4">
+                <div class="flex flex-col gap-8" data-aos="fade-right">
+                    <div>
+                        <h1 class="text-3xl sm:text-5xl tracking-wide text-white">Welcome to <span
+                                class="text-[#EDE0D4]">Brew,</span></h1>
+                    </div>
+                    <div>
+                        <p class="text-3xl sm:text-5xl lg:text-6xl font-bold text-white">We serve the richest coffee
+                            <br> in the city!
+                        </p>
+                    </div>
+                    <div>
+                        <button id="openOrderForm"
+                            class="font-medium mt-2 px-8 py-3 rounded-full bg-[#EDE0D4] text-[#251612] border border-[#EDE0D4] hover:bg-transparent hover:text-[#EDE0D4] duration-500 cursor-pointer">Order
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div id="orderFormOverlay" class="fixed top-0 right-0 w-full h-full bg-black/50 z-50 hidden"></div>
+        <div id="orderForm"
+            class="fixed top-0 right-0 w-80 h-full flex flex-col bg-gray-50 border-l border-gray-200 transform translate-x-80 duration-500 z-50">
+
+            <form action="" method="post"
+                class="w-full h-full flex flex-col justify-between overflow-y-scroll orderFormScrollBar">
+
+                <div>
+                    <div
+                        class="sticky top-0 right-0 w-full bg-gray-50 border-b border-gray-200 flex justify-between items-center p-4">
+                        <h1 class="font-medium text-2xl text-[#6B4E32]">What's your order ?</h1>
+                        <button id="hideOrderForm" type="button"
+                            class="w-6 h-6 bg-gray-100 hover:bg-gray-200 rounded-full duration-500 cursor-pointer"><i
+                                class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="w-full flex flex-col gap-4 p-4">
+
+                        <p class="text-sm text-gray-600 tracking-wide">hmm... you look like you want a warm cup of
+                            coffee</p>
+                        <input type="text" placeholder="Enter your name"
+                            class="px-4 py-2 border border-gray-200 focus:outline-none rounded-lg">
+                        <input type="text" placeholder="Enter your email"
+                            class="px-4 py-2 border border-gray-200 focus:outline-none rounded-lg">
+                        <input type="text" placeholder="Enter your phone number"
+                            class="px-4 py-2 border border-gray-200 focus:outline-none rounded-lg">
+                        <input type="hidden" id="selectedOrder" name="order">
+                        <div id="selectOrder"
+                            class="w-full flex justify-between items-center border border-gray-200 rounded-lg cursor-pointer p-2">
+                            <span id="dropdownText">Select Order</span>
+                            <span class="material-symbols-outlined text-gray-600">
+                                stat_minus_1
+                            </span>
+                        </div>
+                        <div id="dropdownList" class="w-full border border-gray-200 rounded-lg p-2 hidden">
+                            <h3 id="espressoOption" data-option="espresso"
+                                class="text-gray-600 hover:text-[#343534] hover:bg-gray-100 rounded-lg p-2 duration-500 cursor-pointer">
+                                Espresso</h3>
+                            <h3 id="cappuccinoOption" data-option="cappuccino"
+                                class="text-gray-600 hover:text-[#343534] hover:bg-gray-100 rounded-lg p-2 duration-500 cursor-pointer">
+                                Cappuccino</h3>
+                            <h3 id="latteOption" data-option="latte"
+                                class="text-gray-600 hover:text-[#343534] hover:bg-gray-100 rounded-lg p-2 duration-500 cursor-pointer">
+                                Latte</h3>
+                            <h3 id="macchiatoOption" data-option="macchiato"
+                                class="text-gray-600 hover:text-[#343534] hover:bg-gray-100 rounded-lg p-2 duration-500 cursor-pointer">
+                                Macchiato</h3>
+                            <h3 id="mochaOption" data-option="mocha"
+                                class="text-gray-600 hover:text-[#343534] hover:bg-gray-100 rounded-lg p-2 duration-500 cursor-pointer">
+                                Mocha</h3>
+                            <h3 id="icedCoffeeOption" data-option="icedCoffee"
+                                class="text-gray-600 hover:text-[#343534] hover:bg-gray-100 rounded-lg p-2 duration-500 cursor-pointer">
+                                Iced Coffee</li>
+                                <h3 id="caramelLatteOption" data-option="caramelLatte"
+                                    class="text-gray-600 hover:text-[#343534] hover:bg-gray-100 rounded-lg p-2 duration-500 cursor-pointer">
+                                    Caramel Latte</h3>
+                                <h3 id="hazelnutCoffeeOption" data-option="hazelnutCoffee"
+                                    class="text-gray-600 hover:text-[#343534] hover:bg-gray-100 rounded-lg p-2 duration-500 cursor-pointer">
+                                    Hazelnut Coffee</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-4">
+                    <button type="button" id="submitBtn"
+                        class="w-full px-4 py-2 text-white bg-[#6B4E32] border border-[#6B4E32] hover:bg-transparent hover:text-[#6B4E32] rounded-lg font-medium tracking-wide duration-500 cursor-pointer">Send</button>
+                </div>
+
+            </form>
+            <div class="w-full py-2 bg-gray-50 border-t border-gray-200 text-center">
+                <span class="text-sm text-gray-600">© 2025 Brew. All rights reserved.</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="menu-section">
+        <div class="container mx-auto p-4 py-20 flex flex-col items-center gap-20">
+            <div class=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div class="w-full flex flex-col justify-between gap-4 bg-[#FBF8F5] border border-[#F0E5DA] rounded-lg p-4"
+                    data-aos="fade-up">
+                    <div class="w-full h-[480px] flex items-center overflow-hidden rounded-lg">
+                        <img src="/IMAGES/espresso.jpg" alt="">
+                    </div>
+
+                    <div class="w-full flex flex-col justify-between gap-4">
+                        <h1 class="font-bold text-2xl lg:text-3xl text-[#443523]">Espresso</h1>
+                        <p class="text-[#5E5246] text-sm sm:text-base">A bold shot of pure energy — rich, intense, and
+                            full
+                            of flavor</p>
+                        <div class="w-full flex justify-between">
+                            <div>
+                                <h1 class="font-medium">MAD. 40</h1>
+                                <h1 class="text-sm text-[#5E5246]">Free Shipping</h1>
+                            </div>
+                            <button type="button" id="espressoCoffee" data-coffee="Espresso"
+                                class="px-6 py-2 text-sm text-[#FBF8F5] bg-[#6B4E32] border border-[#6B4E32] hover:bg-transparent hover:text-[#6B4E32] rounded-md duration-500 cursor-pointer">Order
+                                Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full flex flex-col justify-between gap-4 bg-[#FBF8F5] border border-[#F0E5DA] rounded-lg p-4"
+                    data-aos="fade-up">
+                    <div class="w-full h-[480px] flex items-center overflow-hidden rounded-lg">
+                        <img src="/IMAGES/cappuccino.jpg" alt="">
+                    </div>
+
+                    <div class="w-full space-y-4">
+                        <h1 class="font-bold text-2xl lg:text-3xl text-[#443523]">Cappuccino</h1>
+                        <p class="text-[#5E5246] text-sm sm:text-base">Smooth espresso topped with creamy milk foam —
+                            the
+                            perfect morning balance</p>
+                        <div class="w-full flex justify-between">
+                            <div>
+                                <span class="font-medium">MAD. 45</span>
+                                <h1 class="text-sm text-[#5E5246]">Free Shipping</h1>
+                            </div>
+                            <button type="button" id="cappuccinoCoffee" data-coffee="Cappuccino"
+                                class="px-6 py-2 text-sm text-[#FBF8F5] bg-[#6B4E32] border border-[#6B4E32] hover:bg-transparent hover:text-[#6B4E32] rounded-md duration-500 cursor-pointer">Order
+                                Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full bg-[#FBF8F5] border border-[#F0E5DA] rounded-lg p-4 space-y-4" data-aos="fade-up">
+                    <div class="w-full h-[480px] flex items-center overflow-hidden rounded-lg">
+                        <img src="/IMAGES/latte.jpg" alt="">
+                    </div>
+
+                    <div class="w-full space-y-4">
+                        <h1 class="font-bold text-2xl lg:text-3xl text-[#443523]">Latte</h1>
+                        <p class="text-[#5E5246] text-sm sm:text-base">Gentle and velvety — espresso meets steamed milk
+                            in a
+                            cozy hug</p>
+                        <div class="w-full flex justify-between">
+                            <div>
+                                <span class="font-medium">MAD. 45</span>
+                                <h1 class="text-sm text-[#5E5246]">Free Shipping</h1>
+                            </div>
+                            <button type="button" id="latte" data-coffee="Latte"
+                                class="px-6 py-2 text-sm text-[#FBF8F5] bg-[#6B4E32] border border-[#6B4E32] hover:bg-transparent hover:text-[#6B4E32] rounded-md duration-500 cursor-pointer">Order
+                                Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full bg-[#FBF8F5] border border-[#F0E5DA] rounded-lg p-4 space-y-4" data-aos="fade-up">
+                    <div class="w-full h-[480px] flex items-center overflow-hidden rounded-lg">
+                        <img src="/IMAGES/macchiato.jpg" alt="">
+                    </div>
+
+                    <div class="w-full space-y-4">
+                        <h1 class="font-bold text-2xl lg:text-3xl text-[#443523]">Macchiato</h1>
+                        <p class="text-[#5E5246] text-sm sm:text-base">Strong espresso kissed with a touch of milk —
+                            simple,
+                            elegant, unforgettable</p>
+                        <div class="w-full flex justify-between">
+                            <div>
+                                <span class="font-medium">MAD. 40</span>
+                                <h1 class="text-sm text-[#5E5246]">Free Shipping</h1>
+                            </div>
+                            <button type="button" id="macchiatoCoffee" data-coffee="Macchiato"
+                                class="px-6 py-2 text-sm text-[#FBF8F5] bg-[#6B4E32] border border-[#6B4E32] hover:bg-transparent hover:text-[#6B4E32] rounded-md duration-500 cursor-pointer">Order
+                                Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-64">
+                <a href="menu.html"
+                    class="w-full flex justify-between items-center font-medium bg-[#fbf8f5] text-[#251612] border border-[#f0e5da] hover:bg-[#f0e5da] rounded-md px-4 py-3 duration-500 cursor-pointer group"
+                    data-aos="fade-up">
+                    Go menu <i class="fa-solid fa-arrow-right group-hover:-rotate-45 duration-300"></i></a>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="about-section" class="w-full bg-[url(/IMAGES/aboutimg.jpg)] bg-center bg-cover">
+        <div class="w-full h-full bg-black/80 flex justify-center items-center py-20">
+            <div class="w-full sm:w-lg xl:w-3xl text-center space-y-10 p-4">
+
+                <div class="space-y-6">
+                    <h1 class="font-bold text-5xl text-[#EDE0D4]" data-aos="fade-up">About Us</h1>
+                    <p class="text-xl text-gray-50 tracking-wider" data-aos="fade-up" data-aos-delay="100">Where passion
+                        meets coffee aroma</p>
+                </div>
+                <p class="leading-12 text-justify text-sm sm:text-base text-white/80" data-aos="fade-up"
+                    data-aos-delay="300">
+                    At Brew, every cup is crafted with love, care, and passion.
+                    For us, coffee isn’t just a drink — it’s a moment of comfort, warmth, and connection.
+                    Whether you come for a quiet espresso or a sweet latte with friends, Brew is where small moments
+                    turn into memories.
+                    Brew — made with heart.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="testimonials-section" class="w-full bg-[#FEFCFA]">
+        <div class="container mx-auto px-4 py-20 space-y-20">
+            <div class="text-center">
+                <h1 class="font-bold text-4xl text-[#6B4E32]" data-aos="fade-up">Hear What Our Customers Have to Say
+                </h1>
+            </div>
+            <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="w-full bg-[#FBF8F5] border border-[#F0E5DA] rounded-lg shadow-sm flex flex-col gap-6 p-4"
+                    data-aos="fade-up">
+                    <div class="w-full flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <div class="w-10 h-10 rounded-full overflow-hidden">
+                                <img src="/ICONS/profile.png" alt="">
+                            </div>
+                            <div>
+                                <span class="font-medium">XXXXX</span>
+                                <h3 class="text-sm text-[#5E5246]">instagram</h3>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">“Brew feels like home. The coffee is always perfect, and the team
+                        makes you feel like family. My favorite spot to start the day!”</p>
+                </div>
+                <div class="w-full bg-[#FBF8F5] border border-[#F0E5DA] rounded-lg shadow-sm flex flex-col gap-6 p-4"
+                    data-aos="fade-up">
+                    <div class="w-full flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <div class="w-10 h-10 rounded-full overflow-hidden">
+                                <img src="/ICONS/profile.png" alt="">
+                            </div>
+                            <div>
+                                <span class="font-medium">XXXXX</span>
+                                <h3 class="text-sm text-[#5E5246]">X (Twitter)</h3>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">“There’s something special about this place. The aroma, the calm
+                        music, and that first sip — it’s more than coffee, it’s an experience.”</p>
+                </div>
+                <div class="w-full bg-[#FBF8F5] border border-[#F0E5DA] rounded-lg shadow-sm flex flex-col gap-6 p-4"
+                    data-aos="fade-up">
+                    <div class="w-full flex justify-between items-center">
+                        <div class="flex items-center gap-2">
+                            <div class="w-10 h-10 rounded-full overflow-hidden">
+                                <img src="/ICONS/profile.png" alt="">
+                            </div>
+                            <div>
+                                <span class="font-medium">XXXXX</span>
+                                <h3 class="text-sm text-[#5E5246]">Facebook</h3>
+                            </div>
+                        </div>
+                        <div>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                            <i class="fa-solid fa-star text-yellow-500"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm">“I stopped by once, and now I can’t stop coming back. Every cup
+                        tastes like it was made with real care and love.”</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full bg-[url(/IMAGES/subscribeimg.jpg)] bg-center bg-cover overflow-hidden">
+        <div class="w-full h-96 bg-black/80 px-4 py-20 flex justify-center">
+            <div class="w-full sm:w-2xl flex flex-col gap-10">
+                <div class="text-center space-y-6">
+                    <h1 class="font-bold text-2xl sm:text-4xl text-[#EDE0D4]" data-aos="fade-up">Join in and get 15%
+                        Off!</h1>
+                    <p class="text-sm sm:text-xl text-gray-200" data-aos="fade-up" data-aos-delay="200">subscribe to our
+                        newsLetter and get
+                        15% off discount
+                        code.</p>
+                </div>
+                <form action="" method="" class="w-full flex flex-col sm:flex-row gap-4" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <div class="w-full flex items-center bg-[#FEFCFA] rounded-full">
+                        <i class="fa-regular fa-envelope text-gray-400 ml-8"></i>
+                        <input type="email" name="email" autocomplete="off" placeholder="Email address"
+                            class="w-full px-4 py-4 outline-none">
+                    </div>
+                    <button type="button"
+                        class="px-10 py-4 bg-[#5E5246] border border-[#5E5246] rounded-full text-[#EDE0D4] font-medium hover:bg-transparent duration-500 cursor-pointer">Subscribe</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="location-modal" class="fixed top-0 left-0 w-full h-full flex justify-center items-center p-4 z-50 hidden">
+
+        <div id="location-modal-overlay" class="absolute w-full h-full bg-black/50"></div>
+        <div class="absolute flex flex-col gap-4 w-full md:w-xl bg-[#FEFCFA] rounded-2xl p-4">
+            <div>
+                <div class="w-full flex justify-between items-center">
+                    <h1 class="font-semibold text-2xl text-[#6B4E32]">Location</h1>
+                    <button id="close-location-modal" class="cursor-pointer"><i
+                            class="fa-solid fa-xmark text-xl text-[#6B4E32]"></i></button>
+                </div>
+
+                <hr class="mt-4 text-gray-200">
+            </div>
+            <div class="w-full h-96 rounded-xl overflow-hidden">
+                <iframe class="w-full h-full"
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d3966483.8477668874!2d-43.06067337648214!3d26.52472893504862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sma!4v1765652705640!5m2!1sen!2sma"
+                    style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="w-72 grid grid-cols-3">
+                <div class="flex flex-col gap-2">
+                    <h3 class="font-semibold">Phone</h3>
+                    <h3 class="font-semibold">Email</h3>
+                    <h3 class="font-semibold">Instagram</h3>
+                    <h3 class="font-semibold">Facebook</h3>
+                    <h3 class="font-semibold">Twitter (X)</h3>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h3>+212000000000</h3>
+                    <h3>brew@gmail.com</h3>
+                    <h3>brew_cafe</h3>
+                    <h3>brew_cafe</h3>
+                    <h3>brew_cafe</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bg-[#5E5246]">
+        <div class="container mx-auto px-4 pt-10">
+            <div class="flex flex-col sm:flex-row gap-10 sm:gap-20">
+                <div>
+                    <a href="index.html" class="text-5xl text-[#EDE0D4] font-bold">Brew</a>
+                </div>
+
+                <div class="flex-1 flex sm:justify-between gap-10 flex-wrap">
+                    <div class="flex flex-col gap-4">
+                        <h1 class="font-medium text-xl text-[#EDE0D4]/80">PRIVACY</h1>
+                        <a href="termsofuse.html" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Terms of
+                            use</a>
+                        <a href="privacypolicy.html" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Privacy
+                            policy</a>
+                        <a href="#" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">cookies</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <h1 class="font-medium text-xl text-[#EDE0D4]/80">SERVICES</h1>
+                        <a href="shop.html" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Shop</a>
+                        <a href="#" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Order ahead</a>
+                        <a href="menu.html" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Menu</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <h1 class="font-medium text-xl text-[#EDE0D4]/80">ABOUT US</h1>
+                        <span id="open-location-modal"
+                            class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500 cursor-pointer">Find a
+                            location</span>
+                        <a href="#about-section" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">About
+                            Us</a>
+                        <a href="ourstory.html" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Our
+                            story</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <h1 class="font-medium text-xl text-[#EDE0D4]/80">INFORMATION</h1>
+                        <a href="#" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Plans & pricing</a>
+                        <a href="#" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Sell your products</a>
+                        <a href="#" class="text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500">Jobs</a>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <h1 class="font-medium text-xl text-[#EDE0D4]/80">SOCIAL MEDIA</h1>
+                        <div class="flex gap-4">
+                            <a href="#" class="text-lg text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="text-lg text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="text-lg text-[#EDE0D4]/60 hover:text-[#EDE0D4] duration-500"><i
+                                    class="fa-brands fa-x-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center text-sm text-[#EDE0D4]/60 pt-8 pb-2">
+                © 2025 Brew. All rights reserved.
+            </div>
+        </div>
+    </div>
+
+    <script src="/JS/orderForm.js"></script>
+    <script src="/JS/locationUI.js"></script>
+    <script src="/JS/script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: false,
+        });
+    </script>
+</body>
+
+</html>
